@@ -6039,7 +6039,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                 {/* Colonna sinistra: Player Model + Armor */}
                 <div className="flex gap-2">
                   {/* Armor Slots - verticale a sinistra */}
-                  <div className="grid grid-cols-1 gap-0.5">
+                  <div className="grid grid-cols-1 gap-0">
                     <button className="relative w-6 h-6 flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Helmet">
                       <span className="text-xs">⛑️</span>
                     </button>
