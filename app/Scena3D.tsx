@@ -6047,10 +6047,9 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                       className="h-full"
                       style={{ 
                         imageRendering: "pixelated",
-                        objectFit: "cover",
-                        objectPosition: "5% center",
-                        width: "300%",
-                        marginLeft: "-100%"
+                        objectFit: "none",
+                        objectPosition: "17% center",
+                        transform: "scale(0.35)"
                       }}
                       draggable={false}
                     />
