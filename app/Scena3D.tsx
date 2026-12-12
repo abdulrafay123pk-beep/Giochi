@@ -6041,16 +6041,24 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                   {/* Armor Slots - verticale a sinistra, stessa altezza del player model */}
                   <div className="flex flex-col h-44">
                     <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Helmet">
-                      <span className="text-xl">⛑️</span>
+                      <svg viewBox="0 0 16 16" className="w-6 h-6 opacity-30" fill="currentColor">
+                        <path d="M4,6 h8 v6 h-2 v2 h-4 v-2 h-2 z M5,4 h6 v2 h-6 z" />
+                      </svg>
                     </button>
                     <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Chestplate">
-                      <span className="text-xl">🦺</span>
+                      <svg viewBox="0 0 16 16" className="w-6 h-6 opacity-30" fill="currentColor">
+                        <path d="M5,3 h6 v8 h-2 v3 h-2 v-3 h-2 z M4,3 h2 v3 h-2 z M10,3 h2 v3 h-2 z" />
+                      </svg>
                     </button>
                     <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Leggings">
-                      <span className="text-xl">👖</span>
+                      <svg viewBox="0 0 16 16" className="w-6 h-6 opacity-30" fill="currentColor">
+                        <path d="M4,2 h8 v6 h-3 v6 h-2 v-6 h-3 z" />
+                      </svg>
                     </button>
                     <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Boots">
-                      <span className="text-xl">👢</span>
+                      <svg viewBox="0 0 16 16" className="w-6 h-6 opacity-30" fill="currentColor">
+                        <path d="M3,8 h4 v5 h-4 z M9,8 h4 v5 h-4 z M3,13 h10 v2 h-10 z" />
+                      </svg>
                     </button>
                   </div>
                   
