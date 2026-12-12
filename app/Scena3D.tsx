@@ -6042,14 +6042,12 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                   <div className="w-28 h-40 bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img 
-                      src="/steve_abdulcraft.png" 
+                      src="/steve_abdulcraft2.png" 
                       alt="Steve AbdulCraft"
+                      className="h-full w-auto"
                       style={{ 
                         imageRendering: "pixelated",
-                        width: "400px",
-                        height: "auto",
-                        marginLeft: "-50px",
-                        marginTop: "-20px"
+                        objectFit: "contain"
                       }}
                       draggable={false}
                     />
