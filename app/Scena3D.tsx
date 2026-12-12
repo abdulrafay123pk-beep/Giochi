@@ -6044,12 +6044,12 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                     <img 
                       src="/steve_abdulcraft.png" 
                       alt="Steve AbdulCraft"
-                      className="h-full"
                       style={{ 
                         imageRendering: "pixelated",
-                        objectFit: "none",
-                        objectPosition: "17% center",
-                        transform: "scale(0.35)"
+                        width: "400px",
+                        height: "auto",
+                        marginLeft: "-50px",
+                        marginTop: "-20px"
                       }}
                       draggable={false}
                     />
