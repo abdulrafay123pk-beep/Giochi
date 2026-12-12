@@ -6039,8 +6039,15 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                 {/* Colonna sinistra: Player Model + Armor */}
                 <div className="flex flex-col gap-2">
                   {/* Player Preview */}
-                  <div className="w-28 h-40 bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center">
-                    <div className="text-6xl">🧍</div>
+                  <div className="w-28 h-40 bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                      src="/steve_abdulcraft.png" 
+                      alt="Steve AbdulCraft"
+                      className="w-full h-full object-contain"
+                      style={{ imageRendering: "pixelated" }}
+                      draggable={false}
+                    />
                   </div>
                   {/* Armor Slots */}
                   <div className="grid grid-cols-1 gap-0.5">
