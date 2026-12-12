@@ -5591,6 +5591,64 @@ function Bolle({ aria }: { aria: number }) {
   );
 }
 
+// Modello 3D di Steve per l'inventario
+function Steve3DModel() {
+  const groupRef = useRef<THREE.Group>(null!);
+  const [texture] = useState(() => {
+    const loader = new THREE.TextureLoader();
+    const tex = loader.load('/steve_abdulcraft3.png');
+    tex.magFilter = THREE.NearestFilter;
+    tex.minFilter = THREE.NearestFilter;
+    return tex;
+  });
+
+  // Rotazione automatica e interazione mouse
+  useFrame((state) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.3;
+    }
+  });
+
+  // Materiale con texture pixelata
+  const material = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: texture,
+        transparent: false,
+      }),
+    [texture]
+  );
+
+  return (
+    <group ref={groupRef} position={[0, -0.9, 0]}>
+      {/* Testa */}
+      <mesh position={[0, 1.5, 0]} material={material}>
+        <boxGeometry args={[0.5, 0.5, 0.5]} />
+      </mesh>
+      {/* Corpo */}
+      <mesh position={[0, 1, 0]} material={material}>
+        <boxGeometry args={[0.5, 0.75, 0.25]} />
+      </mesh>
+      {/* Braccio sinistro */}
+      <mesh position={[-0.375, 1, 0]} material={material}>
+        <boxGeometry args={[0.25, 0.75, 0.25]} />
+      </mesh>
+      {/* Braccio destro */}
+      <mesh position={[0.375, 1, 0]} material={material}>
+        <boxGeometry args={[0.25, 0.75, 0.25]} />
+      </mesh>
+      {/* Gamba sinistra */}
+      <mesh position={[-0.125, 0.375, 0]} material={material}>
+        <boxGeometry args={[0.25, 0.75, 0.25]} />
+      </mesh>
+      {/* Gamba destra */}
+      <mesh position={[0.125, 0.375, 0]} material={material}>
+        <boxGeometry args={[0.25, 0.75, 0.25]} />
+      </mesh>
+    </group>
+  );
+}
+
 // Casella in stile Minecraft: grigia con il bordo scuro in alto a sinistra e chiaro in basso a destra
 const CASELLA =
   "relative w-14 h-14 flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300";
@@ -6038,38 +6096,16 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
               <div className="flex gap-4">
                 {/* Colonna sinistra: Player Model + Armor */}
                 <div className="flex flex-col gap-2">
-                  {/* Player Preview */}
-                  <div 
-                    className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move"
-                    onMouseMove={(e) => {
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 60;
-                      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -60;
-                      const img = e.currentTarget.querySelector('img');
-                      if (img) {
-                        (img as HTMLImageElement).style.transform = `perspective(400px) rotateY(${x}deg) rotateX(${y}deg)`;
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      const img = e.currentTarget.querySelector('img');
-                      if (img) {
-                        (img as HTMLImageElement).style.transform = 'perspective(400px) rotateY(0deg) rotateX(0deg)';
-                      }
-                    }}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src="/steve_abdulcraft3.png" 
-                      alt="Steve AbdulCraft"
-                      className="h-full w-auto transition-transform duration-100"
-                      style={{ 
-                        imageRendering: "pixelated",
-                        objectFit: "contain",
-                        transformStyle: "preserve-3d",
-                        transform: "perspective(400px) rotateY(0deg) rotateX(0deg)"
-                      }}
-                      draggable={false}
-                    />
+                  {/* Player Preview - 3D Model */}
+                  <div className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] overflow-hidden">
+                    <Canvas
+                      camera={{ position: [0, 1.2, 3], fov: 50 }}
+                      style={{ width: '100%', height: '100%' }}
+                    >
+                      <ambientLight intensity={0.5} />
+                      <directionalLight position={[5, 5, 5]} intensity={0.8} />
+                      <Steve3DModel />
+                    </Canvas>
                   </div>
                   {/* Armor Slots */}
                   <div className="grid grid-cols-1 gap-0.5">
