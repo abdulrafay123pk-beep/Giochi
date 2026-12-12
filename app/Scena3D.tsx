@@ -6145,16 +6145,39 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
               <div className="flex gap-4">
                 {/* Colonna sinistra: Player Model + Armor */}
                 <div className="flex flex-col gap-2">
-                  {/* Player Preview - 3D Model */}
-                  <div className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] overflow-hidden">
-                    <Canvas
-                      camera={{ position: [0, 1.2, 3], fov: 50 }}
-                      style={{ width: '100%', height: '100%' }}
-                    >
-                      <ambientLight intensity={0.5} />
-                      <directionalLight position={[5, 5, 5]} intensity={0.8} />
-                      <Steve3DModel />
-                    </Canvas>
+                  {/* Player Preview - 2D con effetto 3D */}
+                  <div 
+                    className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move relative"
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 40;
+                      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -40;
+                      const img = e.currentTarget.querySelector('img');
+                      if (img) {
+                        (img as HTMLImageElement).style.transform = `perspective(600px) rotateY(${x}deg) rotateX(${y}deg) scale(1.1)`;
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      const img = e.currentTarget.querySelector('img');
+                      if (img) {
+                        (img as HTMLImageElement).style.transform = 'perspective(600px) rotateY(0deg) rotateX(0deg) scale(1)';
+                      }
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                      src="/steve_abdulcraft3.png" 
+                      alt="Steve AbdulCraft"
+                      className="h-[85%] w-auto transition-transform duration-200 ease-out"
+                      style={{ 
+                        imageRendering: "pixelated",
+                        objectFit: "contain",
+                        transformStyle: "preserve-3d",
+                        transform: "perspective(600px) rotateY(0deg) rotateX(0deg) scale(1)",
+                        filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.5))"
+                      }}
+                      draggable={false}
+                    />
                   </div>
                   {/* Armor Slots */}
                   <div className="grid grid-cols-1 gap-0.5">
