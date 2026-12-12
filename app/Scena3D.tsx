@@ -6037,7 +6037,23 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
             {sopravvivenza ? (
               <div className="flex gap-4">
                 {/* Colonna sinistra: Player Model + Armor */}
-                <div className="flex flex-col gap-2">
+                <div className="flex gap-2">
+                  {/* Armor Slots - verticale a sinistra */}
+                  <div className="grid grid-cols-1 gap-0.5">
+                    <button className={CASELLA + " w-11 h-11"} disabled title="Helmet">
+                      <span className="text-xs">⛑️</span>
+                    </button>
+                    <button className={CASELLA + " w-11 h-11"} disabled title="Chestplate">
+                      <span className="text-xs">🦺</span>
+                    </button>
+                    <button className={CASELLA + " w-11 h-11"} disabled title="Leggings">
+                      <span className="text-xs">👖</span>
+                    </button>
+                    <button className={CASELLA + " w-11 h-11"} disabled title="Boots">
+                      <span className="text-xs">👢</span>
+                    </button>
+                  </div>
+                  
                   {/* Player Preview - 2D con effetto 3D */}
                   <div 
                     className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move relative"
@@ -6071,21 +6087,6 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                       }}
                       draggable={false}
                     />
-                  </div>
-                  {/* Armor Slots */}
-                  <div className="grid grid-cols-1 gap-0.5">
-                    <button className={CASELLA + " w-14 h-14"} disabled title="Helmet">
-                      <span className="text-xs">⛑️</span>
-                    </button>
-                    <button className={CASELLA + " w-14 h-14"} disabled title="Chestplate">
-                      <span className="text-xs">🦺</span>
-                    </button>
-                    <button className={CASELLA + " w-14 h-14"} disabled title="Leggings">
-                      <span className="text-xs">👖</span>
-                    </button>
-                    <button className={CASELLA + " w-14 h-14"} disabled title="Boots">
-                      <span className="text-xs">👢</span>
-                    </button>
                   </div>
                 </div>
 
