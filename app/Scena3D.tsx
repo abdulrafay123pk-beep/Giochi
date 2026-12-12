@@ -6040,17 +6040,17 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                 <div className="flex gap-2">
                   {/* Armor Slots - verticale a sinistra */}
                   <div className="grid grid-cols-1 gap-0.5">
-                    <button className={CASELLA + " w-11 h-11"} disabled title="Helmet">
-                      <span className="text-xs">⛑️</span>
+                    <button className={CASELLA + " w-8 h-8"} disabled title="Helmet">
+                      <span className="text-[10px]">⛑️</span>
                     </button>
-                    <button className={CASELLA + " w-11 h-11"} disabled title="Chestplate">
-                      <span className="text-xs">🦺</span>
+                    <button className={CASELLA + " w-8 h-8"} disabled title="Chestplate">
+                      <span className="text-[10px]">🦺</span>
                     </button>
-                    <button className={CASELLA + " w-11 h-11"} disabled title="Leggings">
-                      <span className="text-xs">👖</span>
+                    <button className={CASELLA + " w-8 h-8"} disabled title="Leggings">
+                      <span className="text-[10px]">👖</span>
                     </button>
-                    <button className={CASELLA + " w-11 h-11"} disabled title="Boots">
-                      <span className="text-xs">👢</span>
+                    <button className={CASELLA + " w-8 h-8"} disabled title="Boots">
+                      <span className="text-[10px]">👢</span>
                     </button>
                   </div>
                   
