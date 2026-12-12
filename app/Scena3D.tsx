@@ -6038,19 +6038,19 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
               <div className="flex gap-4">
                 {/* Colonna sinistra: Player Model + Armor */}
                 <div className="flex gap-2">
-                  {/* Armor Slots - verticale a sinistra */}
-                  <div className="flex flex-col">
-                    <button className="relative w-[60px] h-[60px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Helmet">
-                      <span className="text-2xl">⛑️</span>
+                  {/* Armor Slots - verticale a sinistra, stessa altezza del player model */}
+                  <div className="flex flex-col h-44">
+                    <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Helmet">
+                      <span className="text-xl">⛑️</span>
                     </button>
-                    <button className="relative w-[60px] h-[60px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none -mt-[2px]" disabled title="Chestplate">
-                      <span className="text-2xl">🦺</span>
+                    <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Chestplate">
+                      <span className="text-xl">🦺</span>
                     </button>
-                    <button className="relative w-[60px] h-[60px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none -mt-[2px]" disabled title="Leggings">
-                      <span className="text-2xl">👖</span>
+                    <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Leggings">
+                      <span className="text-xl">👖</span>
                     </button>
-                    <button className="relative w-[60px] h-[60px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none -mt-[2px]" disabled title="Boots">
-                      <span className="text-2xl">👢</span>
+                    <button className="relative flex-1 w-[44px] flex items-center justify-center bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] focus:outline-none" disabled title="Boots">
+                      <span className="text-xl">👢</span>
                     </button>
                   </div>
                   
