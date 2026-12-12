@@ -5720,7 +5720,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
       nuova[slotIndex] = [itemTrascinato.tipo, 1];
       
       // Se veniva dalla griglia, svuota lo slot di origine
-      if (itemTrascinato.origine === 'griglia' && itemTrascinato.indice !== undefined) {
+      if (itemTrascinato.origine === 'griglia' && itemTrascinato.indice !== undefined && itemTrascinato.indice !== slotIndex) {
         nuova[itemTrascinato.indice] = [0, 0];
       }
       
@@ -6104,7 +6104,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                   <div className="flex justify-between items-baseline">
                     <h2 className="font-bold text-base">Crafting</h2>
                     <p className="text-xs min-h-4 bg-[#100010]/90 text-white px-2 empty:invisible" aria-live="polite">
-                      {nomeEvidenziato ?? ""}
+                      {itemTrascinato ? `Trascinando: ${nomeOggetto(itemTrascinato.tipo)}` : (nomeEvidenziato ?? "")}
                     </p>
                   </div>
 
@@ -6116,10 +6116,16 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                         return (
                           <button
                             key={i}
-                            className={`${CASELLA} ${itemTrascinato ? 'ring-2 ring-yellow-300' : ''}`}
+                            className={`${CASELLA} ${itemTrascinato ? 'ring-2 ring-yellow-300' : ''} ${tipo > 0 ? 'cursor-grab active:cursor-grabbing' : ''}`}
                             onClick={() => {
                               if (itemTrascinato) {
                                 rilasciaNellaGriglia(i);
+                              }
+                            }}
+                            onMouseDown={(e) => {
+                              if (e.button === 0 && tipo > 0) {
+                                // Click sinistro: inizia trascinamento dalla griglia
+                                iniziaTrascinamento(tipo, quantita, 'griglia', i);
                               }
                             }}
                             onContextMenu={(e) => {
@@ -6190,7 +6196,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                                   }
                                 }}
                                 onMouseDown={(e) => {
-                                  if (e.button === 0) { // Click sinistro
+                                  if (e.button === 0 && !itemTrascinato) { // Click sinistro solo se non stai già trascinando
                                     iniziaTrascinamento(tipo, quantita, 'inventario');
                                   }
                                 }}
