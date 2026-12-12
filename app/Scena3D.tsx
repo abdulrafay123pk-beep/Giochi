@@ -309,6 +309,15 @@ const SPADA_LEGNO = 77;
 const SPADA_PIETRA = 78;
 const SPADA_FERRO = 79;
 const SPADA_DIAMANTE = 80;
+// Nuove armi
+const ARCO = 81;
+const FRECCIA = 82;
+const TRIDENTE = 83;
+const ZAPPA_LEGNO = 84;
+const ZAPPA_PIETRA = 85;
+const ZAPPA_FERRO = 86;
+const ZAPPA_DIAMANTE = 87;
+const ZAPPA_ORO = 88;
 
 const idPorta = (dir: number, aperta: number, sopra: number) => PORTA + dir * 4 + aperta * 2 + sopra;
 const ePorta = (t: number) => t >= PORTA && t < PORTA + 16;
@@ -383,8 +392,17 @@ const T = {
   SPADA_PIETRA: 64,
   SPADA_FERRO: 65,
   SPADA_DIAMANTE: 66,
+  // Nuove armi
+  ARCO: 67,
+  FRECCIA: 68,
+  TRIDENTE: 69,
+  ZAPPA_LEGNO: 70,
+  ZAPPA_PIETRA: 71,
+  ZAPPA_FERRO: 72,
+  ZAPPA_DIAMANTE: 73,
+  ZAPPA_ORO: 74,
 } as const;
-const NUM_TILE = 67;
+const NUM_TILE = 75;
 
 type DefBlocco = {
   nome: string;
@@ -473,6 +491,15 @@ const BLOCCHI: Record<number, DefBlocco> = {
   [SPADA_PIETRA]: uguale("Spada di pietra", T.SPADA_PIETRA, { oggetto: true, spada: 2 }),
   [SPADA_FERRO]: uguale("Spada di ferro", T.SPADA_FERRO, { oggetto: true, spada: 3 }),
   [SPADA_DIAMANTE]: uguale("Spada di diamante", T.SPADA_DIAMANTE, { oggetto: true, spada: 4 }),
+  // Nuove armi
+  [ARCO]: uguale("Arco", T.ARCO, { oggetto: true, spada: 2 }), // danno simile alla spada di pietra
+  [FRECCIA]: uguale("Freccia", T.FRECCIA, { oggetto: true }),
+  [TRIDENTE]: uguale("Tridente", T.TRIDENTE, { oggetto: true, spada: 4 }), // danno alto come diamante
+  [ZAPPA_LEGNO]: uguale("Zappa di legno", T.ZAPPA_LEGNO, { oggetto: true }),
+  [ZAPPA_PIETRA]: uguale("Zappa di pietra", T.ZAPPA_PIETRA, { oggetto: true }),
+  [ZAPPA_FERRO]: uguale("Zappa di ferro", T.ZAPPA_FERRO, { oggetto: true }),
+  [ZAPPA_DIAMANTE]: uguale("Zappa di diamante", T.ZAPPA_DIAMANTE, { oggetto: true }),
+  [ZAPPA_ORO]: uguale("Zappa d'oro", T.ZAPPA_ORO, { oggetto: true }),
   [LINGOTTO_FERRO]: uguale("Lingotto di ferro", T.LINGOTTO_FERRO, { oggetto: true }),
   [FILO]: uguale("Filo", T.FILO, { oggetto: true }),
   [LETTO]: {
@@ -541,6 +568,9 @@ const INVENTARIO = [
   PALA_LEGNO, PALA_PIETRA, PALA_FERRO, PALA_DIAMANTE,
   ASCIA_LEGNO, ASCIA_PIETRA, ASCIA_FERRO, ASCIA_DIAMANTE,
   SPADA_LEGNO, SPADA_PIETRA, SPADA_FERRO, SPADA_DIAMANTE,
+  // Nuove armi
+  ARCO, FRECCIA, TRIDENTE,
+  ZAPPA_LEGNO, ZAPPA_PIETRA, ZAPPA_FERRO, ZAPPA_DIAMANTE, ZAPPA_ORO,
 ];
 
 // Le foglie si possono prendere dagli alberi con il click centrale; tutto il resto con il tasto Q
@@ -619,17 +649,19 @@ function oggettoDrop(tipo: number, attrezzo: number): number {
 
 // Le ricette degli attrezzi: stessa forma per legno, pietra, ferro e diamante
 const MATERIALI_ATTREZZI: [number, number[]][] = [
-  [ASSI, [PICCONE_LEGNO, PALA_LEGNO, ASCIA_LEGNO, SPADA_LEGNO]],
-  [PIETRISCO, [PICCONE_PIETRA, PALA_PIETRA, ASCIA_PIETRA, SPADA_PIETRA]],
-  [LINGOTTO_FERRO, [PICCONE_FERRO, PALA_FERRO, ASCIA_FERRO, SPADA_FERRO]],
-  [DIAMANTE_GEMMA, [PICCONE_DIAMANTE, PALA_DIAMANTE, ASCIA_DIAMANTE, SPADA_DIAMANTE]],
+  [ASSI, [PICCONE_LEGNO, PALA_LEGNO, ASCIA_LEGNO, SPADA_LEGNO, ZAPPA_LEGNO]],
+  [PIETRISCO, [PICCONE_PIETRA, PALA_PIETRA, ASCIA_PIETRA, SPADA_PIETRA, ZAPPA_PIETRA]],
+  [LINGOTTO_FERRO, [PICCONE_FERRO, PALA_FERRO, ASCIA_FERRO, SPADA_FERRO, ZAPPA_FERRO]],
+  [DIAMANTE_GEMMA, [PICCONE_DIAMANTE, PALA_DIAMANTE, ASCIA_DIAMANTE, SPADA_DIAMANTE, ZAPPA_DIAMANTE]],
+  [ORO, [0, 0, 0, 0, ZAPPA_ORO]], // Solo zappa d'oro
 ];
-// [quanto materiale, quanti bastoni] per piccone, pala, ascia, spada
+// [quanto materiale, quanti bastoni] per piccone, pala, ascia, spada, zappa
 const DOSI_ATTREZZI: [number, number][] = [
-  [3, 2],
-  [1, 2],
-  [3, 2],
-  [2, 1],
+  [3, 2], // piccone
+  [1, 2], // pala
+  [3, 2], // ascia
+  [2, 1], // spada
+  [2, 2], // zappa
 ];
 
 type Ricetta = { risultato: number; quantita: number; ingredienti: [number, number][] };
@@ -637,7 +669,7 @@ const RICETTE: Ricetta[] = [
   { risultato: ASSI, quantita: 4, ingredienti: [[TRONCO, 1]] },
   { risultato: BASTONE, quantita: 4, ingredienti: [[ASSI, 2]] },
   ...MATERIALI_ATTREZZI.flatMap(([materiale, attrezzi]) =>
-    attrezzi.map((a, i): Ricetta => ({
+    attrezzi.filter(a => a !== 0).map((a, i): Ricetta => ({
       risultato: a,
       quantita: 1,
       ingredienti: [
@@ -646,6 +678,10 @@ const RICETTE: Ricetta[] = [
       ],
     }))
   ),
+  // Nuove armi
+  { risultato: ARCO, quantita: 1, ingredienti: [[BASTONE, 3], [FILO, 3]] },
+  { risultato: FRECCIA, quantita: 4, ingredienti: [[BASTONE, 1], [FILO, 1], [PIETRISCO, 1]] },
+  { risultato: TRIDENTE, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 5], [BASTONE, 1]] },
   // Fondere il ferro (semplificato: serve un pezzo di carbone come combustibile)
   { risultato: LINGOTTO_FERRO, quantita: 1, ingredienti: [[FERRO_MINERALE, 1], [CARBONE_PEZZO, 1]] },
   { risultato: LETTO, quantita: 1, ingredienti: [[FILO, 3], [ASSI, 3]] },
@@ -1089,7 +1125,89 @@ function disegnaAtlante(): HTMLCanvasElement {
     ".S..............",
     "................",
   ];
+  
+  // Zappa: simile alla pala ma con lama orizzontale
+  const FORMA_ZAPPA = [
+    "................",
+    "....HHHHHH......",
+    "....HhhhhhH.....",
+    "....HhhhhhH.....",
+    ".....HHHHHH.....",
+    "........S.......",
+    ".......S........",
+    "......S.........",
+    ".....S..........",
+    "....S...........",
+    "...S............",
+    "..S.............",
+    ".S..............",
+    "................",
+    "................",
+    "................",
+  ];
+  
+  // Arco: forma curva con corda
+  const FORMA_ARCO = [
+    "................",
+    ".......hh.......",
+    "......h..h......",
+    ".....h....h.....",
+    "....h......S....",
+    "...h.......S....",
+    "...h.......S....",
+    "...h.......S....",
+    "...h.......S....",
+    "...h.......S....",
+    "....h......S....",
+    ".....h....h.....",
+    "......h..h......",
+    ".......hh.......",
+    "................",
+    "................",
+  ];
+  
+  // Freccia: punta di pietra, asta e penne
+  const FORMA_FRECCIA = [
+    "................",
+    "............HH..",
+    "...........HhH..",
+    "..........HhH...",
+    ".........HhH....",
+    "........SHH.....",
+    ".......S........",
+    "......S.........",
+    ".....S..........",
+    "....SFF.........",
+    "...SFFF.........",
+    "..SFFFF.........",
+    ".SFFFFF.........",
+    "..FFFF..........",
+    "...FF...........",
+    "................",
+  ];
+  
+  // Tridente: tre punte con manico lungo
+  const FORMA_TRIDENTE = [
+    "................",
+    ".H....H....H....",
+    ".hH..HhH..HH....",
+    ".hhHHhhhHHh.....",
+    "..HhhhhhhhH.....",
+    "....HhhhHH......",
+    ".....HhHH.......",
+    "......SH........",
+    ".....S..........",
+    "....S...........",
+    "...S............",
+    "..S.............",
+    ".S..............",
+    "S...............",
+    "................",
+    "................",
+  ];
+  
   const ELSA: RGB = [70, 50, 30];
+  const PENNE: RGB = [200, 200, 200]; // colore penne freccia
   const attrezzo = (tile: number, forma: string[], testa: RGB, bordo: RGB) => {
     trasparente(tile);
     forma.forEach((riga, y) => {
@@ -1097,6 +1215,7 @@ function disegnaAtlante(): HTMLCanvasElement {
         if (c === "h") px(tile, x, y, varia(testa, 0.1));
         else if (c === "H") px(tile, x, y, bordo);
         else if (c === "E") px(tile, x, y, ELSA);
+        else if (c === "F") px(tile, x, y, varia(PENNE, 0.08)); // penne freccia
         else if (c === "S") {
           px(tile, x, y, varia(MANICO, 0.08));
           if (forma[y][x + 1] === ".") px(tile, x + 1, y, MANICO_OMBRA); // spessore del manico
@@ -1104,20 +1223,36 @@ function disegnaAtlante(): HTMLCanvasElement {
       });
     });
   };
-  // Colori dei 4 materiali: [testa, bordo]
+  // Colori dei 5 materiali: [testa, bordo]
   const MATERIALI: [RGB, RGB][] = [
     [[165, 128, 78], [92, 66, 36]], // legno
     [[140, 140, 140], [72, 72, 72]], // pietra
     [[225, 225, 225], [120, 120, 120]], // ferro
     [[95, 232, 225], [26, 128, 128]], // diamante
+    [[255, 215, 0], [184, 134, 11]], // oro
   ];
   const TESSERE_ATTREZZI: [string[], number[]][] = [
     [FORMA_PICCONE, [T.PICCONE_LEGNO, T.PICCONE_PIETRA, T.PICCONE_FERRO, T.PICCONE_DIAMANTE]],
     [FORMA_PALA, [T.PALA_LEGNO, T.PALA_PIETRA, T.PALA_FERRO, T.PALA_DIAMANTE]],
     [FORMA_ASCIA, [T.ASCIA_LEGNO, T.ASCIA_PIETRA, T.ASCIA_FERRO, T.ASCIA_DIAMANTE]],
     [FORMA_SPADA, [T.SPADA_LEGNO, T.SPADA_PIETRA, T.SPADA_FERRO, T.SPADA_DIAMANTE]],
+    [FORMA_ZAPPA, [T.ZAPPA_LEGNO, T.ZAPPA_PIETRA, T.ZAPPA_FERRO, T.ZAPPA_DIAMANTE, T.ZAPPA_ORO]],
   ];
-  for (const [forma, tessere] of TESSERE_ATTREZZI) tessere.forEach((t, i) => attrezzo(t, forma, MATERIALI[i][0], MATERIALI[i][1]));
+  for (const [forma, tessere] of TESSERE_ATTREZZI) {
+    tessere.forEach((t, i) => {
+      const matIndex = i >= MATERIALI.length ? 4 : i; // oro per ultima zappa
+      attrezzo(t, forma, MATERIALI[matIndex][0], MATERIALI[matIndex][1]);
+    });
+  }
+  
+  // Arco - usa legno per il manico
+  attrezzo(T.ARCO, FORMA_ARCO, [165, 128, 78], [92, 66, 36]);
+  
+  // Freccia - usa pietra per la punta
+  attrezzo(T.FRECCIA, FORMA_FRECCIA, [140, 140, 140], [72, 72, 72]);
+  
+  // Tridente - usa ferro
+  attrezzo(T.TRIDENTE, FORMA_TRIDENTE, [225, 225, 225], [120, 120, 120]);
 
   // Lingotto di ferro: un parallelepipedo chiaro con riflesso
   trasparente(T.LINGOTTO_FERRO);
