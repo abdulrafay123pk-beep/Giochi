@@ -5605,6 +5605,13 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
   const [inGioco, setInGioco] = useState(false);
   const [icone, setIcone] = useState<Record<number, string>>({});
   const [nomeEvidenziato, setNomeEvidenziato] = useState<string | null>(null);
+  
+  // Griglia crafting 2x2: [tipo, quantità] per ogni slot
+  const [grigliaCrafting, setGrigliaCrafting] = useState<Array<[number, number]>>([
+    [0, 0], [0, 0], [0, 0], [0, 0]
+  ]);
+  const [risultatoCrafting, setRisultatoCrafting] = useState<number>(0);
+  const [itemTrascinato, setItemTrascinato] = useState<{ tipo: number; quantita: number; origine: 'inventario' | 'griglia' | 'hotbar'; indice?: number } | null>(null);
 
   // Sopravvivenza: zaino (quantità per oggetto), salute, scavo in corso, morte
   const [scorte, setScorte] = useState<Scorte>({});
@@ -5658,6 +5665,108 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
     },
     [modificaScorte]
   );
+
+  // ========== CRAFTING MANUALE ==========
+  // Verifica se la griglia corrisponde a una ricetta
+  const verificaRicetta = useCallback((griglia: Array<[number, number]>): number => {
+    const pattern = griglia.map(([tipo]) => tipo);
+    
+    // Ricette semplici 1 ingrediente
+    if (pattern[0] > 0 && pattern[1] === 0 && pattern[2] === 0 && pattern[3] === 0) {
+      // Tronco → Assi
+      if (pattern[0] === TRONCO) return ASSI;
+      // Assi → Bastone
+      if (pattern[0] === ASSI) return BASTONE;
+      // Osso → Polvere ossa
+      if (pattern[0] === OSSO) return POLVERE_OSSA;
+    }
+    
+    // Ricette 2x2 piene
+    const tutto = pattern.every(t => t > 0);
+    if (tutto) {
+      // 4 Assi → Tavolo
+      if (pattern.every(t => t === ASSI)) return TAVOLO;
+      // 4 Pietrisco → Mattoni pietra
+      if (pattern.every(t => t === PIETRISCO)) return MATTONI_PIETRA;
+      // 4 Filo → Cuoio
+      if (pattern.every(t => t === FILO)) return CUOIO;
+    }
+    
+    return 0;
+  }, []);
+
+  // Aggiorna risultato quando cambia la griglia
+  useEffect(() => {
+    const risultato = verificaRicetta(grigliaCrafting);
+    setRisultatoCrafting(risultato);
+  }, [grigliaCrafting, verificaRicetta]);
+
+  // Drag: inizia trascinamento da inventario
+  const iniziaTrascinamento = useCallback((tipo: number, quantita: number, origine: 'inventario' | 'griglia' | 'hotbar', indice?: number) => {
+    setItemTrascinato({ tipo, quantita, origine, indice });
+  }, []);
+
+  // Drop: rilascia nella griglia di crafting
+  const rilasciaNellaGriglia = useCallback((slotIndex: number) => {
+    if (!itemTrascinato) return;
+    
+    setGrigliaCrafting(prev => {
+      const nuova = [...prev];
+      
+      // Se lo slot ha già qualcosa, lo scambia
+      const vecchio = nuova[slotIndex];
+      
+      // Metti il nuovo item
+      nuova[slotIndex] = [itemTrascinato.tipo, 1];
+      
+      // Se veniva dalla griglia, svuota lo slot di origine
+      if (itemTrascinato.origine === 'griglia' && itemTrascinato.indice !== undefined) {
+        nuova[itemTrascinato.indice] = [0, 0];
+      }
+      
+      return nuova;
+    });
+    
+    // Se veniva dall'inventario, rimuovi 1
+    if (itemTrascinato.origine === 'inventario' && sopravvivenza) {
+      modificaScorte([[itemTrascinato.tipo, -1]]);
+    }
+    
+    setItemTrascinato(null);
+  }, [itemTrascinato, modificaScorte, sopravvivenza]);
+
+  // Prendi risultato crafting
+  const prendiRisultato = useCallback(() => {
+    if (!risultatoCrafting) return;
+    
+    // Aggiungi all'inventario
+    modificaScorte([[risultatoCrafting, 4]]); // 4 è la quantità base
+    
+    // Svuota la griglia
+    setGrigliaCrafting([
+      [0, 0], [0, 0], [0, 0], [0, 0]
+    ]);
+    
+    setRisultatoCrafting(0);
+  }, [risultatoCrafting, modificaScorte]);
+
+  // Rimuovi item dalla griglia (click destro)
+  const rimuoviDallaGriglia = useCallback((slotIndex: number) => {
+    const item = grigliaCrafting[slotIndex];
+    if (item[0] === 0) return;
+    
+    // Rimetti nell'inventario se in sopravvivenza
+    if (sopravvivenza) {
+      modificaScorte([[item[0], 1]]);
+    }
+    
+    // Svuota lo slot
+    setGrigliaCrafting(prev => {
+      const nuova = [...prev];
+      nuova[slotIndex] = [0, 0];
+      return nuova;
+    });
+  }, [grigliaCrafting, modificaScorte, sopravvivenza]);
 
   // Le icone usano le stesse texture del mondo; si disegnano una volta sola all'avvio
   useEffect(() => {
@@ -5963,15 +6072,55 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                   {/* Crafting Grid 2x2 + Arrow + Result */}
                   <div className="flex items-center gap-2">
                     <div className="grid grid-cols-2 gap-0.5">
-                      {[0, 1, 2, 3].map((i) => (
-                        <button key={i} className={CASELLA} disabled>
-                          <span className="text-xs opacity-30">□</span>
-                        </button>
-                      ))}
+                      {[0, 1, 2, 3].map((i) => {
+                        const [tipo, quantita] = grigliaCrafting[i];
+                        return (
+                          <button
+                            key={i}
+                            className={`${CASELLA} ${itemTrascinato ? 'ring-2 ring-yellow-300' : ''}`}
+                            onClick={() => {
+                              if (itemTrascinato) {
+                                rilasciaNellaGriglia(i);
+                              }
+                            }}
+                            onContextMenu={(e) => {
+                              e.preventDefault();
+                              rimuoviDallaGriglia(i);
+                            }}
+                            title={tipo ? nomeOggetto(tipo) : 'Empty'}
+                            onMouseEnter={() => tipo && setNomeEvidenziato(nomeOggetto(tipo))}
+                            onMouseLeave={() => setNomeEvidenziato(null)}
+                          >
+                            {tipo > 0 && <Icona tipo={tipo} icone={icone} />}
+                            {tipo === 0 && <span className="text-xs opacity-30">□</span>}
+                            {tipo > 0 && quantita > 1 && (
+                              <span className="absolute bottom-0.5 right-0.5 text-[10px] font-bold text-white drop-shadow-[1px_1px_0_#3f3f3f]">
+                                {quantita}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
                     </div>
                     <div className="text-2xl px-1">→</div>
-                    <button className={CASELLA + " w-16 h-16"} disabled>
-                      <span className="text-xs opacity-30">□</span>
+                    <button
+                      className={CASELLA + " w-16 h-16"}
+                      onClick={prendiRisultato}
+                      disabled={!risultatoCrafting}
+                      title={risultatoCrafting ? nomeOggetto(risultatoCrafting) : 'Result'}
+                      onMouseEnter={() => risultatoCrafting && setNomeEvidenziato(nomeOggetto(risultatoCrafting))}
+                      onMouseLeave={() => setNomeEvidenziato(null)}
+                    >
+                      {risultatoCrafting > 0 ? (
+                        <>
+                          <Icona tipo={risultatoCrafting} icone={icone} />
+                          <span className="absolute bottom-0.5 right-0.5 text-[10px] font-bold text-white drop-shadow-[1px_1px_0_#3f3f3f]">
+                            4
+                          </span>
+                        </>
+                      ) : (
+                        <span className="text-xs opacity-30">□</span>
+                      )}
                     </button>
                   </div>
 
@@ -5992,10 +6141,23 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                                 type="button"
                                 title={`${nomeOggetto(tipo)} (${quantita})`}
                                 aria-label={`${nomeOggetto(tipo)}, ${quantita}: metti nello slot ${slot + 1}`}
-                                onClick={() => assegna(tipo)}
+                                onClick={() => {
+                                  if (itemTrascinato) {
+                                    // Se stai trascinando, annulla
+                                    setItemTrascinato(null);
+                                  } else {
+                                    // Click normale: assegna a hotbar
+                                    assegna(tipo);
+                                  }
+                                }}
+                                onMouseDown={(e) => {
+                                  if (e.button === 0) { // Click sinistro
+                                    iniziaTrascinamento(tipo, quantita, 'inventario');
+                                  }
+                                }}
                                 onMouseEnter={() => setNomeEvidenziato(`${nomeOggetto(tipo)} ×${quantita}`)}
                                 onMouseLeave={() => setNomeEvidenziato(null)}
-                                className={`${CASELLA} hover:bg-[#a8a8a8] w-11 h-11`}
+                                className={`${CASELLA} hover:bg-[#a8a8a8] w-11 h-11 ${itemTrascinato?.tipo === tipo ? 'ring-2 ring-blue-400' : ''}`}
                               >
                                 <Icona tipo={tipo} icone={icone} />
                                 <span className="absolute bottom-0.5 right-0.5 text-[10px] font-bold text-white drop-shadow-[1px_1px_0_#3f3f3f]">
