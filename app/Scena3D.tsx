@@ -6040,23 +6040,23 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                 <div className="flex gap-2">
                   {/* Armor Slots - verticale a sinistra */}
                   <div className="grid grid-cols-1 gap-0.5">
-                    <button className={CASELLA + " w-8 h-8"} disabled title="Helmet">
-                      <span className="text-[10px]">⛑️</span>
+                    <button className={CASELLA + " w-7 h-7"} disabled title="Helmet">
+                      <span className="text-[8px]">⛑️</span>
                     </button>
-                    <button className={CASELLA + " w-8 h-8"} disabled title="Chestplate">
-                      <span className="text-[10px]">🦺</span>
+                    <button className={CASELLA + " w-7 h-7"} disabled title="Chestplate">
+                      <span className="text-[8px]">🦺</span>
                     </button>
-                    <button className={CASELLA + " w-8 h-8"} disabled title="Leggings">
-                      <span className="text-[10px]">👖</span>
+                    <button className={CASELLA + " w-7 h-7"} disabled title="Leggings">
+                      <span className="text-[8px]">👖</span>
                     </button>
-                    <button className={CASELLA + " w-8 h-8"} disabled title="Boots">
-                      <span className="text-[10px]">👢</span>
+                    <button className={CASELLA + " w-7 h-7"} disabled title="Boots">
+                      <span className="text-[8px]">👢</span>
                     </button>
                   </div>
                   
                   {/* Player Preview - 2D con effetto 3D */}
                   <div 
-                    className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move relative"
+                    className="w-32 h-44 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move relative"
                     onMouseMove={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       const x = ((e.clientX - rect.left) / rect.width - 0.5) * 40;
