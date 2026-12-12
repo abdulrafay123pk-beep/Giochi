@@ -1,0 +1,41 @@
+<svg width="400" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4c51bf;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <!-- Sfondo scuro -->
+  <rect width="400" height="200" fill="#1a1a2e"/>
+  
+  <!-- Card con gradient viola/blu -->
+  <rect x="50" y="30" width="140" height="140" rx="20" fill="url(#bg-gradient)" filter="url(#shadow)"/>
+  
+  <!-- Blocchi stilizzati in stile Minecraft -->
+  <g opacity="0.6">
+    <!-- Blocco erba -->
+    <rect x="70" y="60" width="30" height="30" fill="#4ade80" stroke="#22c55e" stroke-width="2"/>
+    <!-- Blocco pietra -->
+    <rect x="110" y="60" width="30" height="30" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+    <!-- Blocco terra -->
+    <rect x="150" y="60" width="30" height="30" fill="#78716c" stroke="#57534e" stroke-width="2"/>
+    <!-- Blocco pietra sotto -->
+    <rect x="90" y="100" width="30" height="30" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+    <!-- Blocco diamante (azzurro) -->
+    <rect x="130" y="100" width="30" height="30" fill="#60a5fa" stroke="#3b82f6" stroke-width="2"/>
+  </g>
+  
+  <!-- Testo ABDULCRAFT grande e bold -->
+  <text x="120" y="155" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.8); letter-spacing: 1px;">
+    ABDULCRAFT
+  </text>
+  
+  <!-- Sottotitolo -->
+  <text x="60" y="175" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.7)">
+    Costruisci, esplora e scava in un mondo infinito
+  </text>
+</svg>

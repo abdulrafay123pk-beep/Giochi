@@ -345,6 +345,24 @@ const STIVALI_DIAMANTE = 108;
 // Materiali per crafting armature
 const CUOIO = 109;
 const MAGLIA_FERRO = 110;
+// Spada oro
+const SPADA_ORO = 111;
+// Balestra e scudi
+const BALESTRA = 112;
+const SCUDO = 113;
+// Pozioni
+const POZIONE_VITA = 114;      // pozione salute (rossa)
+const POZIONE_VELOCITA = 115;  // pozione velocità (azzurra)
+const POZIONE_FORZA = 116;     // pozione forza (arancione)
+// Cibi
+const MELA = 117;
+const PANE = 118;
+const BISTECCA = 119;
+// Lingotto oro
+const LINGOTTO_ORO = 120;
+// Libri
+const LIBRO = 121;
+const LIBRO_INCANTATO = 122;
 
 const idPorta = (dir: number, aperta: number, sopra: number) => PORTA + dir * 4 + aperta * 2 + sopra;
 const ePorta = (t: number) => t >= PORTA && t < PORTA + 16;
@@ -455,8 +473,26 @@ const T = {
   // Materiali
   CUOIO: 95,
   MAGLIA_FERRO: 96,
+  // Spada oro
+  SPADA_ORO: 97,
+  // Balestra e scudi
+  BALESTRA: 98,
+  SCUDO: 99,
+  // Pozioni
+  POZIONE_VITA: 100,
+  POZIONE_VELOCITA: 101,
+  POZIONE_FORZA: 102,
+  // Cibi
+  MELA: 103,
+  PANE: 104,
+  BISTECCA: 105,
+  // Lingotto oro
+  LINGOTTO_ORO: 106,
+  // Libri
+  LIBRO: 107,
+  LIBRO_INCANTATO: 108,
 } as const;
-const NUM_TILE = 97;
+const NUM_TILE = 109;
 
 type DefBlocco = {
   nome: string;
@@ -583,6 +619,24 @@ const BLOCCHI: Record<number, DefBlocco> = {
   [MAGLIA_FERRO]: uguale("Maglia di ferro", T.MAGLIA_FERRO, { oggetto: true }),
   [LINGOTTO_FERRO]: uguale("Lingotto di ferro", T.LINGOTTO_FERRO, { oggetto: true }),
   [FILO]: uguale("Filo", T.FILO, { oggetto: true }),
+  // Spada oro
+  [SPADA_ORO]: uguale("Spada d'oro", T.SPADA_ORO, { oggetto: true, spada: 2 }), // danno medio
+  // Balestra e scudi
+  [BALESTRA]: uguale("Balestra", T.BALESTRA, { oggetto: true, spada: 3 }), // danno alto
+  [SCUDO]: uguale("Scudo", T.SCUDO, { oggetto: true }), // difesa
+  // Pozioni
+  [POZIONE_VITA]: uguale("Pozione della vita", T.POZIONE_VITA, { oggetto: true, cibo: 10 }), // +10 cuori
+  [POZIONE_VELOCITA]: uguale("Pozione della velocità", T.POZIONE_VELOCITA, { oggetto: true }), // effetto velocità
+  [POZIONE_FORZA]: uguale("Pozione della forza", T.POZIONE_FORZA, { oggetto: true }), // effetto forza
+  // Cibi
+  [MELA]: uguale("Mela", T.MELA, { oggetto: true, cibo: 4 }),
+  [PANE]: uguale("Pane", T.PANE, { oggetto: true, cibo: 5 }),
+  [BISTECCA]: uguale("Bistecca cotta", T.BISTECCA, { oggetto: true, cibo: 8 }),
+  // Lingotto oro
+  [LINGOTTO_ORO]: uguale("Lingotto d'oro", T.LINGOTTO_ORO, { oggetto: true }),
+  // Libri
+  [LIBRO]: uguale("Libro", T.LIBRO, { oggetto: true }),
+  [LIBRO_INCANTATO]: uguale("Libro incantato", T.LIBRO_INCANTATO, { oggetto: true }),
   [LETTO]: {
     nome: "Letto",
     sopra: T.LETTO_SOPRA,
@@ -659,6 +713,14 @@ const INVENTARIO = [
   STIVALI_PELLE, STIVALI_ORO, STIVALI_MAGLIA, STIVALI_FERRO, STIVALI_DIAMANTE,
   // Materiali crafting
   CUOIO, MAGLIA_FERRO,
+  // Spada oro e nuove armi
+  SPADA_ORO, BALESTRA, SCUDO,
+  // Pozioni
+  POZIONE_VITA, POZIONE_VELOCITA, POZIONE_FORZA,
+  // Cibi
+  MELA, PANE, BISTECCA,
+  // Lingotto oro e libri
+  LINGOTTO_ORO, LIBRO, LIBRO_INCANTATO,
 ];
 
 // Le foglie si possono prendere dagli alberi con il click centrale; tutto il resto con il tasto Q
@@ -799,6 +861,24 @@ const RICETTE: Ricetta[] = [
   { risultato: STIVALI_DIAMANTE, quantita: 1, ingredienti: [[DIAMANTE_GEMMA, 4]] },
   // Fondere il ferro (semplificato: serve un pezzo di carbone come combustibile)
   { risultato: LINGOTTO_FERRO, quantita: 1, ingredienti: [[FERRO_MINERALE, 1], [CARBONE_PEZZO, 1]] },
+  // Spada oro
+  { risultato: SPADA_ORO, quantita: 1, ingredienti: [[LINGOTTO_ORO, 2], [BASTONE, 1]] },
+  // Balestra
+  { risultato: BALESTRA, quantita: 1, ingredienti: [[BASTONE, 3], [LINGOTTO_FERRO, 1], [FILO, 2]] },
+  // Scudo
+  { risultato: SCUDO, quantita: 1, ingredienti: [[ASSI, 6], [LINGOTTO_FERRO, 1]] },
+  // Lingotto oro (da minerale d'oro - semplificato: uso blocco ORO come minerale)
+  { risultato: LINGOTTO_ORO, quantita: 9, ingredienti: [[ORO, 1]] }, // 1 blocco = 9 lingotti
+  // Cibi
+  { risultato: PANE, quantita: 1, ingredienti: [[ASSI, 3]] }, // semplificato (normalmente serve grano)
+  { risultato: BISTECCA, quantita: 1, ingredienti: [[CARNE_MARCIA, 1], [CARBONE_PEZZO, 1]] }, // cuocere la carne
+  // Libri
+  { risultato: LIBRO, quantita: 1, ingredienti: [[ASSI, 3]] }, // semplificato
+  { risultato: LIBRO_INCANTATO, quantita: 1, ingredienti: [[LIBRO, 1], [DIAMANTE_GEMMA, 1]] },
+  // Pozioni (ricette semplificate)
+  { risultato: POZIONE_VITA, quantita: 1, ingredienti: [[VETRO, 1], [CARNE_MARCIA, 1], [DIAMANTE_GEMMA, 1]] },
+  { risultato: POZIONE_VELOCITA, quantita: 1, ingredienti: [[VETRO, 1], [PIETRA_LUMINOSA, 1], [FILO, 1]] },
+  { risultato: POZIONE_FORZA, quantita: 1, ingredienti: [[VETRO, 1], [LINGOTTO_ORO, 1], [CARBONE_PEZZO, 1]] },
   { risultato: LETTO, quantita: 1, ingredienti: [[FILO, 3], [ASSI, 3]] },
   { risultato: TORCIA, quantita: 4, ingredienti: [[CARBONE_PEZZO, 1], [BASTONE, 1]] },
   { risultato: TAVOLO, quantita: 1, ingredienti: [[ASSI, 4]] },
@@ -1499,6 +1579,175 @@ function disegnaAtlante(): HTMLCanvasElement {
   perOgniPixel((x, y) => {
     const catena = (x % 2 === y % 2);
     px(T.MAGLIA_FERRO, x, y, catena ? varia([180, 180, 190], 0.08) : varia([140, 140, 150], 0.08));
+  });
+
+  // ========== NUOVI OGGETTI ==========
+  
+  // Spada d'oro - usa la forma spada con colore oro
+  attrezzo(T.SPADA_ORO, FORMA_SPADA, [255, 215, 0], [184, 134, 11]);
+  
+  // Balestra: forma compatta con meccanismo
+  const FORMA_BALESTRA = [
+    "................",
+    "................",
+    "....HHH..HHH....",
+    "...HhhhHHhhhH...",
+    "....HhhhhhhH....",
+    ".....HhhhHH.....",
+    "......HhHS......",
+    ".......SHS......",
+    ".......SSS......",
+    "......SSSSS.....",
+    ".....S.....S....",
+    "....S.......S...",
+    "................",
+    "................",
+    "................",
+    "................",
+  ];
+  attrezzo(T.BALESTRA, FORMA_BALESTRA, [140, 100, 70], [80, 50, 30]);
+  
+  // Scudo: forma rettangolare con bordo
+  const FORMA_SCUDO = [
+    "................",
+    "....HHHHHHHH....",
+    "...HhhhhhhhhH...",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "...HhhhhhhhhH...",
+    "....HhhhhhhH....",
+    ".....HhhhhhH....",
+    "......HhhhH.....",
+    ".......HHH......",
+    "................",
+  ];
+  trasparente(T.SCUDO);
+  FORMA_SCUDO.forEach((riga, y) => {
+    [...riga].forEach((c, x) => {
+      if (c === "h") px(T.SCUDO, x, y, varia([165, 128, 78], 0.1)); // legno
+      else if (c === "H") px(T.SCUDO, x, y, [92, 66, 36]); // bordo scuro
+    });
+  });
+  
+  // Pozioni: bottiglie con liquidi colorati
+  const disegnaPozione = (tile: number, coloreLiquido: RGB) => {
+    trasparente(tile);
+    perOgniPixel((x, y) => {
+      // Collo bottiglia
+      if (y < 4 && x >= 7 && x <= 8) {
+        px(tile, x, y, [160, 160, 180]);
+        return;
+      }
+      // Tappo
+      if (y < 3 && x >= 6 && x <= 9) {
+        px(tile, x, y, [100, 70, 50]);
+        return;
+      }
+      // Corpo bottiglia
+      const dentroBott = y >= 4 && y <= 13 && x >= 4 && x <= 11;
+      if (!dentroBott) return;
+      
+      const bordoVetro = x === 4 || x === 11 || y === 4 || y === 13;
+      if (bordoVetro) {
+        px(tile, x, y, [180, 200, 220]);
+        return;
+      }
+      
+      // Liquido colorato
+      if (y >= 7) {
+        px(tile, x, y, varia(coloreLiquido, 0.1));
+      } else {
+        px(tile, x, y, [0, 0, 0], 0); // trasparente sopra
+      }
+    });
+  };
+  
+  disegnaPozione(T.POZIONE_VITA, [220, 30, 30]);       // rosso
+  disegnaPozione(T.POZIONE_VELOCITA, [60, 150, 230]); // azzurro
+  disegnaPozione(T.POZIONE_FORZA, [255, 150, 50]);    // arancione
+  
+  // Mela: forma rotonda rossa con foglia
+  trasparente(T.MELA);
+  perOgniPixel((x, y) => {
+    // Gambo
+    if (y <= 3 && x >= 7 && x <= 8) {
+      px(T.MELA, x, y, [100, 70, 40]);
+      return;
+    }
+    // Foglia
+    if (y >= 2 && y <= 4 && x >= 9 && x <= 11) {
+      px(T.MELA, x, y, varia([80, 180, 60], 0.1));
+      return;
+    }
+    // Corpo mela
+    const d = Math.hypot(x - 7.5, (y - 9) * 1.1);
+    if (d > 5) return;
+    const riflesso = x < 7 && y < 8;
+    px(T.MELA, x, y, d > 4 ? [160, 20, 20] : riflesso ? [255, 100, 100] : varia([220, 40, 40], 0.12));
+  });
+  
+  // Pane: forma rettangolare marrone chiaro
+  trasparente(T.PANE);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 5 && y <= 11 && x >= 3 && x <= 12;
+    if (!dentro) return;
+    const crosta = x === 3 || x === 12 || y === 5 || y === 11;
+    px(T.PANE, x, y, crosta ? varia([180, 140, 80], 0.1) : varia([220, 180, 120], 0.08));
+  });
+  
+  // Bistecca: pezzo di carne cotta
+  trasparente(T.BISTECCA);
+  perOgniPixel((x, y) => {
+    const d = Math.hypot((x - 7.5) * 0.9, (y - 8) * 1.2);
+    if (d > 5.5) return;
+    const bordo = d > 4.5;
+    const grigliato = r() < 0.15;
+    px(T.BISTECCA, x, y, bordo ? [120, 60, 40] : grigliato ? [100, 50, 30] : varia([180, 100, 70], 0.15));
+  });
+  
+  // Lingotto d'oro: simile al ferro ma giallo
+  trasparente(T.LINGOTTO_ORO);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 5 && y <= 11 && x >= 2 + (11 - y) * 0.4 && x <= 13 - (y - 5) * 0.4;
+    if (!dentro) return;
+    const bordo = y === 5 || y === 11;
+    px(T.LINGOTTO_ORO, x, y, bordo ? [184, 134, 11] : y < 8 ? [255, 230, 100] : varia([255, 215, 0], 0.08));
+  });
+  
+  // Libro: copertina marrone con pagine
+  trasparente(T.LIBRO);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 3 && y <= 13 && x >= 4 && x <= 11;
+    if (!dentro) return;
+    // Pagine laterali bianche
+    if (x === 4 || x === 11) {
+      px(T.LIBRO, x, y, [240, 235, 220]);
+      return;
+    }
+    // Copertina
+    const decorazione = (x === 7 || x === 8) && y >= 6 && y <= 10;
+    px(T.LIBRO, x, y, decorazione ? [220, 180, 100] : varia([140, 90, 50], 0.1));
+  });
+  
+  // Libro incantato: libro con effetto magico (viola/ciano)
+  trasparente(T.LIBRO_INCANTATO);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 3 && y <= 13 && x >= 4 && x <= 11;
+    if (!dentro) return;
+    // Pagine laterali
+    if (x === 4 || x === 11) {
+      px(T.LIBRO_INCANTATO, x, y, [200, 220, 255]);
+      return;
+    }
+    // Copertina magica
+    const effetto = r() < 0.3;
+    const baseCol: RGB = (x + y) % 4 < 2 ? [100, 50, 180] : [80, 150, 200];
+    px(T.LIBRO_INCANTATO, x, y, effetto ? [200, 180, 255] : varia(baseCol, 0.15));
   });
 
   // Lingotto di ferro: un parallelepipedo chiaro con riflesso
