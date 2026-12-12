@@ -6040,7 +6040,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                 <div className="flex flex-col gap-2">
                   {/* Player Preview */}
                   <div 
-                    className="w-28 h-40 bg-[#8b8b8b] shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move"
+                    className="w-28 h-40 bg-black shadow-[inset_2px_2px_0_#373737,inset_-2px_-2px_0_#ffffff] flex items-center justify-center overflow-hidden cursor-move"
                     onMouseMove={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       const x = ((e.clientX - rect.left) / rect.width - 0.5) * 60;
