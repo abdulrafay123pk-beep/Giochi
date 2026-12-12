@@ -318,6 +318,33 @@ const ZAPPA_PIETRA = 85;
 const ZAPPA_FERRO = 86;
 const ZAPPA_DIAMANTE = 87;
 const ZAPPA_ORO = 88;
+// Armature - Elmi
+const ELMO_PELLE = 89;
+const ELMO_ORO = 90;
+const ELMO_MAGLIA = 91;
+const ELMO_FERRO = 92;
+const ELMO_DIAMANTE = 93;
+// Armature - Pettorali
+const PETTORALE_PELLE = 94;
+const PETTORALE_ORO = 95;
+const PETTORALE_MAGLIA = 96;
+const PETTORALE_FERRO = 97;
+const PETTORALE_DIAMANTE = 98;
+// Armature - Pantaloni
+const PANTALONI_PELLE = 99;
+const PANTALONI_ORO = 100;
+const PANTALONI_MAGLIA = 101;
+const PANTALONI_FERRO = 102;
+const PANTALONI_DIAMANTE = 103;
+// Armature - Stivali
+const STIVALI_PELLE = 104;
+const STIVALI_ORO = 105;
+const STIVALI_MAGLIA = 106;
+const STIVALI_FERRO = 107;
+const STIVALI_DIAMANTE = 108;
+// Materiali per crafting armature
+const CUOIO = 109;
+const MAGLIA_FERRO = 110;
 
 const idPorta = (dir: number, aperta: number, sopra: number) => PORTA + dir * 4 + aperta * 2 + sopra;
 const ePorta = (t: number) => t >= PORTA && t < PORTA + 16;
@@ -401,8 +428,35 @@ const T = {
   ZAPPA_FERRO: 72,
   ZAPPA_DIAMANTE: 73,
   ZAPPA_ORO: 74,
+  // Armature - Elmi
+  ELMO_PELLE: 75,
+  ELMO_ORO: 76,
+  ELMO_MAGLIA: 77,
+  ELMO_FERRO: 78,
+  ELMO_DIAMANTE: 79,
+  // Armature - Pettorali
+  PETTORALE_PELLE: 80,
+  PETTORALE_ORO: 81,
+  PETTORALE_MAGLIA: 82,
+  PETTORALE_FERRO: 83,
+  PETTORALE_DIAMANTE: 84,
+  // Armature - Pantaloni
+  PANTALONI_PELLE: 85,
+  PANTALONI_ORO: 86,
+  PANTALONI_MAGLIA: 87,
+  PANTALONI_FERRO: 88,
+  PANTALONI_DIAMANTE: 89,
+  // Armature - Stivali
+  STIVALI_PELLE: 90,
+  STIVALI_ORO: 91,
+  STIVALI_MAGLIA: 92,
+  STIVALI_FERRO: 93,
+  STIVALI_DIAMANTE: 94,
+  // Materiali
+  CUOIO: 95,
+  MAGLIA_FERRO: 96,
 } as const;
-const NUM_TILE = 75;
+const NUM_TILE = 97;
 
 type DefBlocco = {
   nome: string;
@@ -500,6 +554,33 @@ const BLOCCHI: Record<number, DefBlocco> = {
   [ZAPPA_FERRO]: uguale("Zappa di ferro", T.ZAPPA_FERRO, { oggetto: true }),
   [ZAPPA_DIAMANTE]: uguale("Zappa di diamante", T.ZAPPA_DIAMANTE, { oggetto: true }),
   [ZAPPA_ORO]: uguale("Zappa d'oro", T.ZAPPA_ORO, { oggetto: true }),
+  // Armature - Elmi
+  [ELMO_PELLE]: uguale("Elmo di pelle", T.ELMO_PELLE, { oggetto: true }),
+  [ELMO_ORO]: uguale("Elmo d'oro", T.ELMO_ORO, { oggetto: true }),
+  [ELMO_MAGLIA]: uguale("Elmo di maglia", T.ELMO_MAGLIA, { oggetto: true }),
+  [ELMO_FERRO]: uguale("Elmo di ferro", T.ELMO_FERRO, { oggetto: true }),
+  [ELMO_DIAMANTE]: uguale("Elmo di diamante", T.ELMO_DIAMANTE, { oggetto: true }),
+  // Armature - Pettorali
+  [PETTORALE_PELLE]: uguale("Pettorale di pelle", T.PETTORALE_PELLE, { oggetto: true }),
+  [PETTORALE_ORO]: uguale("Pettorale d'oro", T.PETTORALE_ORO, { oggetto: true }),
+  [PETTORALE_MAGLIA]: uguale("Pettorale di maglia", T.PETTORALE_MAGLIA, { oggetto: true }),
+  [PETTORALE_FERRO]: uguale("Pettorale di ferro", T.PETTORALE_FERRO, { oggetto: true }),
+  [PETTORALE_DIAMANTE]: uguale("Pettorale di diamante", T.PETTORALE_DIAMANTE, { oggetto: true }),
+  // Armature - Pantaloni
+  [PANTALONI_PELLE]: uguale("Pantaloni di pelle", T.PANTALONI_PELLE, { oggetto: true }),
+  [PANTALONI_ORO]: uguale("Pantaloni d'oro", T.PANTALONI_ORO, { oggetto: true }),
+  [PANTALONI_MAGLIA]: uguale("Pantaloni di maglia", T.PANTALONI_MAGLIA, { oggetto: true }),
+  [PANTALONI_FERRO]: uguale("Pantaloni di ferro", T.PANTALONI_FERRO, { oggetto: true }),
+  [PANTALONI_DIAMANTE]: uguale("Pantaloni di diamante", T.PANTALONI_DIAMANTE, { oggetto: true }),
+  // Armature - Stivali
+  [STIVALI_PELLE]: uguale("Stivali di pelle", T.STIVALI_PELLE, { oggetto: true }),
+  [STIVALI_ORO]: uguale("Stivali d'oro", T.STIVALI_ORO, { oggetto: true }),
+  [STIVALI_MAGLIA]: uguale("Stivali di maglia", T.STIVALI_MAGLIA, { oggetto: true }),
+  [STIVALI_FERRO]: uguale("Stivali di ferro", T.STIVALI_FERRO, { oggetto: true }),
+  [STIVALI_DIAMANTE]: uguale("Stivali di diamante", T.STIVALI_DIAMANTE, { oggetto: true }),
+  // Materiali
+  [CUOIO]: uguale("Cuoio", T.CUOIO, { oggetto: true }),
+  [MAGLIA_FERRO]: uguale("Maglia di ferro", T.MAGLIA_FERRO, { oggetto: true }),
   [LINGOTTO_FERRO]: uguale("Lingotto di ferro", T.LINGOTTO_FERRO, { oggetto: true }),
   [FILO]: uguale("Filo", T.FILO, { oggetto: true }),
   [LETTO]: {
@@ -571,6 +652,13 @@ const INVENTARIO = [
   // Nuove armi
   ARCO, FRECCIA, TRIDENTE,
   ZAPPA_LEGNO, ZAPPA_PIETRA, ZAPPA_FERRO, ZAPPA_DIAMANTE, ZAPPA_ORO,
+  // Armature
+  ELMO_PELLE, ELMO_ORO, ELMO_MAGLIA, ELMO_FERRO, ELMO_DIAMANTE,
+  PETTORALE_PELLE, PETTORALE_ORO, PETTORALE_MAGLIA, PETTORALE_FERRO, PETTORALE_DIAMANTE,
+  PANTALONI_PELLE, PANTALONI_ORO, PANTALONI_MAGLIA, PANTALONI_FERRO, PANTALONI_DIAMANTE,
+  STIVALI_PELLE, STIVALI_ORO, STIVALI_MAGLIA, STIVALI_FERRO, STIVALI_DIAMANTE,
+  // Materiali crafting
+  CUOIO, MAGLIA_FERRO,
 ];
 
 // Le foglie si possono prendere dagli alberi con il click centrale; tutto il resto con il tasto Q
@@ -682,6 +770,33 @@ const RICETTE: Ricetta[] = [
   { risultato: ARCO, quantita: 1, ingredienti: [[BASTONE, 3], [FILO, 3]] },
   { risultato: FRECCIA, quantita: 4, ingredienti: [[BASTONE, 1], [FILO, 1], [PIETRISCO, 1]] },
   { risultato: TRIDENTE, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 5], [BASTONE, 1]] },
+  // Materiali per armature
+  { risultato: CUOIO, quantita: 1, ingredienti: [[FILO, 4]] }, // semplificato
+  { risultato: MAGLIA_FERRO, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 1]] },
+  // Armature - Elmi (5 unità materiale)
+  { risultato: ELMO_PELLE, quantita: 1, ingredienti: [[CUOIO, 5]] },
+  { risultato: ELMO_ORO, quantita: 1, ingredienti: [[ORO, 5]] },
+  { risultato: ELMO_MAGLIA, quantita: 1, ingredienti: [[MAGLIA_FERRO, 5]] },
+  { risultato: ELMO_FERRO, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 5]] },
+  { risultato: ELMO_DIAMANTE, quantita: 1, ingredienti: [[DIAMANTE_GEMMA, 5]] },
+  // Armature - Pettorali (8 unità materiale)
+  { risultato: PETTORALE_PELLE, quantita: 1, ingredienti: [[CUOIO, 8]] },
+  { risultato: PETTORALE_ORO, quantita: 1, ingredienti: [[ORO, 8]] },
+  { risultato: PETTORALE_MAGLIA, quantita: 1, ingredienti: [[MAGLIA_FERRO, 8]] },
+  { risultato: PETTORALE_FERRO, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 8]] },
+  { risultato: PETTORALE_DIAMANTE, quantita: 1, ingredienti: [[DIAMANTE_GEMMA, 8]] },
+  // Armature - Pantaloni (7 unità materiale)
+  { risultato: PANTALONI_PELLE, quantita: 1, ingredienti: [[CUOIO, 7]] },
+  { risultato: PANTALONI_ORO, quantita: 1, ingredienti: [[ORO, 7]] },
+  { risultato: PANTALONI_MAGLIA, quantita: 1, ingredienti: [[MAGLIA_FERRO, 7]] },
+  { risultato: PANTALONI_FERRO, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 7]] },
+  { risultato: PANTALONI_DIAMANTE, quantita: 1, ingredienti: [[DIAMANTE_GEMMA, 7]] },
+  // Armature - Stivali (4 unità materiale)
+  { risultato: STIVALI_PELLE, quantita: 1, ingredienti: [[CUOIO, 4]] },
+  { risultato: STIVALI_ORO, quantita: 1, ingredienti: [[ORO, 4]] },
+  { risultato: STIVALI_MAGLIA, quantita: 1, ingredienti: [[MAGLIA_FERRO, 4]] },
+  { risultato: STIVALI_FERRO, quantita: 1, ingredienti: [[LINGOTTO_FERRO, 4]] },
+  { risultato: STIVALI_DIAMANTE, quantita: 1, ingredienti: [[DIAMANTE_GEMMA, 4]] },
   // Fondere il ferro (semplificato: serve un pezzo di carbone come combustibile)
   { risultato: LINGOTTO_FERRO, quantita: 1, ingredienti: [[FERRO_MINERALE, 1], [CARBONE_PEZZO, 1]] },
   { risultato: LETTO, quantita: 1, ingredienti: [[FILO, 3], [ASSI, 3]] },
@@ -1253,6 +1368,138 @@ function disegnaAtlante(): HTMLCanvasElement {
   
   // Tridente - usa ferro
   attrezzo(T.TRIDENTE, FORMA_TRIDENTE, [225, 225, 225], [120, 120, 120]);
+
+  // ========== ARMATURE ==========
+  // Forme per pezzi di armatura (pixel-art 16x16)
+  const FORMA_ELMO = [
+    "................",
+    "................",
+    "....HHHHHHHH....",
+    "...HhhhhhhhhH...",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "...HHHHHHHHHH...",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+  ];
+  
+  const FORMA_PETTORALE = [
+    "................",
+    "..HH........HH..",
+    ".HhhH......HhhH.",
+    ".HhhhHHHHHHhhhH.",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "...HhhhhhhhhH...",
+    "....HhhhhhhH....",
+    ".....HhhhhhH....",
+    "......HHHHH.....",
+    "................",
+  ];
+  
+  const FORMA_PANTALONI = [
+    "................",
+    "................",
+    "................",
+    "..HHHHHHHHHHHH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhhhhhhhhhH..",
+    "..HhhHH..HHhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "...HHH....HHH...",
+    "................",
+  ];
+  
+  const FORMA_STIVALI = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "..HHH......HHH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhH....HhhH..",
+    "..HhhHHHHHHhhH..",
+    "..HhhhhhhhhhhH..",
+    "...HHHHHHHHHH...",
+    "................",
+  ];
+  
+  // Funzione per disegnare armature
+  const armatura = (tile: number, forma: string[], colore: RGB, bordoCol: RGB) => {
+    trasparente(tile);
+    forma.forEach((riga, y) => {
+      [...riga].forEach((c, x) => {
+        if (c === "h") px(tile, x, y, varia(colore, 0.08));
+        else if (c === "H") px(tile, x, y, bordoCol);
+      });
+    });
+  };
+  
+  // Colori materiali armatura: [colore principale, bordo scuro]
+  const MATERIALI_ARMATURA: [RGB, RGB][] = [
+    [[165, 100, 65], [100, 55, 30]],      // pelle (marrone)
+    [[255, 215, 0], [184, 134, 11]],      // oro (giallo)
+    [[160, 160, 170], [90, 90, 100]],     // maglia di ferro (grigio chiaro)
+    [[220, 220, 220], [115, 115, 115]],   // ferro (grigio)
+    [[95, 232, 225], [26, 128, 128]],     // diamante (ciano)
+  ];
+  
+  // Disegna tutti i pezzi di armatura per ogni materiale
+  const FORME_ARMATURA = [FORMA_ELMO, FORMA_PETTORALE, FORMA_PANTALONI, FORMA_STIVALI];
+  const TESSERE_ARMATURA = [
+    [T.ELMO_PELLE, T.ELMO_ORO, T.ELMO_MAGLIA, T.ELMO_FERRO, T.ELMO_DIAMANTE],
+    [T.PETTORALE_PELLE, T.PETTORALE_ORO, T.PETTORALE_MAGLIA, T.PETTORALE_FERRO, T.PETTORALE_DIAMANTE],
+    [T.PANTALONI_PELLE, T.PANTALONI_ORO, T.PANTALONI_MAGLIA, T.PANTALONI_FERRO, T.PANTALONI_DIAMANTE],
+    [T.STIVALI_PELLE, T.STIVALI_ORO, T.STIVALI_MAGLIA, T.STIVALI_FERRO, T.STIVALI_DIAMANTE],
+  ];
+  
+  for (let pezzo = 0; pezzo < FORME_ARMATURA.length; pezzo++) {
+    for (let mat = 0; mat < MATERIALI_ARMATURA.length; mat++) {
+      armatura(
+        TESSERE_ARMATURA[pezzo][mat],
+        FORME_ARMATURA[pezzo],
+        MATERIALI_ARMATURA[mat][0],
+        MATERIALI_ARMATURA[mat][1]
+      );
+    }
+  }
+  
+  // Cuoio: texture marrone con pattern
+  trasparente(T.CUOIO);
+  perOgniPixel((x, y) => {
+    const pattern = (x + y) % 3 === 0;
+    px(T.CUOIO, x, y, pattern ? varia([140, 85, 50], 0.12) : varia([165, 100, 65], 0.1));
+  });
+  
+  // Maglia di ferro: texture grigia con pattern a catena
+  trasparente(T.MAGLIA_FERRO);
+  perOgniPixel((x, y) => {
+    const catena = (x % 2 === y % 2);
+    px(T.MAGLIA_FERRO, x, y, catena ? varia([180, 180, 190], 0.08) : varia([140, 140, 150], 0.08));
+  });
 
   // Lingotto di ferro: un parallelepipedo chiaro con riflesso
   trasparente(T.LINGOTTO_FERRO);
