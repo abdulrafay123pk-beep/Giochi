@@ -363,6 +363,34 @@ const LINGOTTO_ORO = 120;
 // Libri
 const LIBRO = 121;
 const LIBRO_INCANTATO = 122;
+// Attrezzi oro (mancanti)
+const PICCONE_ORO = 123;
+const PALA_ORO = 124;
+const ASCIA_ORO = 125;
+// Minerale e oggetti speciali
+const ORO_MINERALE = 126;
+const MELA_DORATA = 127;
+const PERLA_ENDER = 128;
+const OCCHIO_ENDER = 129;
+const POLVERE_SPARO = 130;
+const TNT = 131;
+// Funghi e natura
+const FUNGO_ROSSO = 132;
+const FUNGO_MARRONE = 133;
+// Altri oggetti
+const ZUCCHERO = 134;
+const UOVO = 135;
+const PIUMA = 136;
+const OSSO = 137;
+const POLVERE_OSSA = 138;
+// Cibo extra
+const PESCE_CRUDO = 139;
+const PESCE_COTTO = 140;
+// Blocchi decorativi mancanti
+const SMERALDO_GEMMA = 141;
+const SMERALDO_MINERALE = 142;
+const LAPISLAZZULI_GEMMA = 143;
+const LAPISLAZZULI_MINERALE = 144;
 
 const idPorta = (dir: number, aperta: number, sopra: number) => PORTA + dir * 4 + aperta * 2 + sopra;
 const ePorta = (t: number) => t >= PORTA && t < PORTA + 16;
@@ -491,8 +519,37 @@ const T = {
   // Libri
   LIBRO: 107,
   LIBRO_INCANTATO: 108,
+  // Attrezzi oro
+  PICCONE_ORO: 109,
+  PALA_ORO: 110,
+  ASCIA_ORO: 111,
+  // Minerale e oggetti speciali
+  ORO_MINERALE: 112,
+  MELA_DORATA: 113,
+  PERLA_ENDER: 114,
+  OCCHIO_ENDER: 115,
+  POLVERE_SPARO: 116,
+  TNT_LATO: 117,
+  TNT_SOPRA: 118,
+  // Funghi
+  FUNGO_ROSSO: 119,
+  FUNGO_MARRONE: 120,
+  // Altri oggetti
+  ZUCCHERO: 121,
+  UOVO: 122,
+  PIUMA: 123,
+  OSSO: 124,
+  POLVERE_OSSA: 125,
+  // Cibo extra
+  PESCE_CRUDO: 126,
+  PESCE_COTTO: 127,
+  // Gemme
+  SMERALDO_GEMMA: 128,
+  SMERALDO_MINERALE: 129,
+  LAPISLAZZULI_GEMMA: 130,
+  LAPISLAZZULI_MINERALE: 131,
 } as const;
-const NUM_TILE = 109;
+const NUM_TILE = 132;
 
 type DefBlocco = {
   nome: string;
@@ -637,6 +694,34 @@ const BLOCCHI: Record<number, DefBlocco> = {
   // Libri
   [LIBRO]: uguale("Libro", T.LIBRO, { oggetto: true }),
   [LIBRO_INCANTATO]: uguale("Libro incantato", T.LIBRO_INCANTATO, { oggetto: true }),
+  // Attrezzi oro
+  [PICCONE_ORO]: uguale("Piccone d'oro", T.PICCONE_ORO, { oggetto: true, piccone: 2 }), // veloce ma fragile
+  [PALA_ORO]: uguale("Pala d'oro", T.PALA_ORO, { oggetto: true, pala: 2 }),
+  [ASCIA_ORO]: uguale("Ascia d'oro", T.ASCIA_ORO, { oggetto: true, ascia: 2 }),
+  // Minerale e oggetti speciali
+  [ORO_MINERALE]: uguale("Minerale d'oro", T.ORO_MINERALE),
+  [MELA_DORATA]: uguale("Mela dorata", T.MELA_DORATA, { oggetto: true, cibo: 10 }), // +10 cuori
+  [PERLA_ENDER]: uguale("Perla di Ender", T.PERLA_ENDER, { oggetto: true }), // teletrasporto
+  [OCCHIO_ENDER]: uguale("Occhio di Ender", T.OCCHIO_ENDER, { oggetto: true }), // trova portale
+  [POLVERE_SPARO]: uguale("Polvere da sparo", T.POLVERE_SPARO, { oggetto: true }),
+  [TNT]: { nome: "TNT", sopra: T.TNT_SOPRA, lato: T.TNT_LATO, sotto: T.TNT_SOPRA },
+  // Funghi
+  [FUNGO_ROSSO]: uguale("Fungo rosso", T.FUNGO_ROSSO, { forma: "croce", trasparente: true, passabile: true, appoggio: true }),
+  [FUNGO_MARRONE]: uguale("Fungo marrone", T.FUNGO_MARRONE, { forma: "croce", trasparente: true, passabile: true, appoggio: true }),
+  // Altri oggetti
+  [ZUCCHERO]: uguale("Zucchero", T.ZUCCHERO, { oggetto: true }),
+  [UOVO]: uguale("Uovo", T.UOVO, { oggetto: true }),
+  [PIUMA]: uguale("Piuma", T.PIUMA, { oggetto: true }),
+  [OSSO]: uguale("Osso", T.OSSO, { oggetto: true }),
+  [POLVERE_OSSA]: uguale("Polvere d'ossa", T.POLVERE_OSSA, { oggetto: true }), // fertilizzante
+  // Cibo extra
+  [PESCE_CRUDO]: uguale("Pesce crudo", T.PESCE_CRUDO, { oggetto: true, cibo: 2 }),
+  [PESCE_COTTO]: uguale("Pesce cotto", T.PESCE_COTTO, { oggetto: true, cibo: 5 }),
+  // Gemme
+  [SMERALDO_GEMMA]: uguale("Smeraldo", T.SMERALDO_GEMMA, { oggetto: true }),
+  [SMERALDO_MINERALE]: uguale("Minerale di smeraldo", T.SMERALDO_MINERALE),
+  [LAPISLAZZULI_GEMMA]: uguale("Lapislazzuli", T.LAPISLAZZULI_GEMMA, { oggetto: true }),
+  [LAPISLAZZULI_MINERALE]: uguale("Minerale di lapislazzuli", T.LAPISLAZZULI_MINERALE),
   [LETTO]: {
     nome: "Letto",
     sopra: T.LETTO_SOPRA,
@@ -715,12 +800,22 @@ const INVENTARIO = [
   CUOIO, MAGLIA_FERRO,
   // Spada oro e nuove armi
   SPADA_ORO, BALESTRA, SCUDO,
+  // Attrezzi oro
+  PICCONE_ORO, PALA_ORO, ASCIA_ORO,
   // Pozioni
   POZIONE_VITA, POZIONE_VELOCITA, POZIONE_FORZA,
   // Cibi
-  MELA, PANE, BISTECCA,
+  MELA, PANE, BISTECCA, MELA_DORATA, PESCE_CRUDO, PESCE_COTTO,
   // Lingotto oro e libri
   LINGOTTO_ORO, LIBRO, LIBRO_INCANTATO,
+  // Minerali e gemme
+  ORO_MINERALE, SMERALDO_GEMMA, SMERALDO_MINERALE, LAPISLAZZULI_GEMMA, LAPISLAZZULI_MINERALE,
+  // Oggetti speciali
+  PERLA_ENDER, OCCHIO_ENDER, POLVERE_SPARO, TNT,
+  // Funghi e natura
+  FUNGO_ROSSO, FUNGO_MARRONE,
+  // Altri oggetti
+  ZUCCHERO, UOVO, PIUMA, OSSO, POLVERE_OSSA,
 ];
 
 // Le foglie si possono prendere dagli alberi con il click centrale; tutto il resto con il tasto Q
@@ -752,8 +847,11 @@ const ROCCIA: Record<number, [number, number]> = {
   [CARBONE]: [3, 1],
   [FORNACE]: [3.5, 1],
   [FERRO_MINERALE]: [3, 2],
+  [ORO_MINERALE]: [3, 3], // nuovo
   [ORO]: [3, 3],
   [DIAMANTE]: [3, 3],
+  [SMERALDO_MINERALE]: [3, 3], // nuovo
+  [LAPISLAZZULI_MINERALE]: [3, 2], // nuovo
   [OSSIDIANA]: [50, 4],
 };
 // Blocchi che la pala e l'ascia rompono più in fretta
@@ -794,16 +892,18 @@ function oggettoDrop(tipo: number, attrezzo: number): number {
   if (b === PIETRA) return PIETRISCO;
   if (b === CARBONE) return CARBONE_PEZZO;
   if (b === DIAMANTE) return DIAMANTE_GEMMA;
-  return b; // il minerale di ferro si scioglie in lingotti nella fabbricazione
+  if (b === SMERALDO_MINERALE) return SMERALDO_GEMMA; // nuovo
+  if (b === LAPISLAZZULI_MINERALE) return LAPISLAZZULI_GEMMA; // nuovo
+  return b; // il minerale di ferro/oro si scioglie in lingotti nella fabbricazione
 }
 
-// Le ricette degli attrezzi: stessa forma per legno, pietra, ferro e diamante
+// Le ricette degli attrezzi: stessa forma per legno, pietra, ferro, diamante e oro
 const MATERIALI_ATTREZZI: [number, number[]][] = [
   [ASSI, [PICCONE_LEGNO, PALA_LEGNO, ASCIA_LEGNO, SPADA_LEGNO, ZAPPA_LEGNO]],
   [PIETRISCO, [PICCONE_PIETRA, PALA_PIETRA, ASCIA_PIETRA, SPADA_PIETRA, ZAPPA_PIETRA]],
   [LINGOTTO_FERRO, [PICCONE_FERRO, PALA_FERRO, ASCIA_FERRO, SPADA_FERRO, ZAPPA_FERRO]],
   [DIAMANTE_GEMMA, [PICCONE_DIAMANTE, PALA_DIAMANTE, ASCIA_DIAMANTE, SPADA_DIAMANTE, ZAPPA_DIAMANTE]],
-  [ORO, [0, 0, 0, 0, ZAPPA_ORO]], // Solo zappa d'oro
+  [LINGOTTO_ORO, [PICCONE_ORO, PALA_ORO, ASCIA_ORO, SPADA_ORO, ZAPPA_ORO]], // Oro completo
 ];
 // [quanto materiale, quanti bastoni] per piccone, pala, ascia, spada, zappa
 const DOSI_ATTREZZI: [number, number][] = [
@@ -879,6 +979,22 @@ const RICETTE: Ricetta[] = [
   { risultato: POZIONE_VITA, quantita: 1, ingredienti: [[VETRO, 1], [CARNE_MARCIA, 1], [DIAMANTE_GEMMA, 1]] },
   { risultato: POZIONE_VELOCITA, quantita: 1, ingredienti: [[VETRO, 1], [PIETRA_LUMINOSA, 1], [FILO, 1]] },
   { risultato: POZIONE_FORZA, quantita: 1, ingredienti: [[VETRO, 1], [LINGOTTO_ORO, 1], [CARBONE_PEZZO, 1]] },
+  // Fondere minerali oro
+  { risultato: LINGOTTO_ORO, quantita: 1, ingredienti: [[ORO_MINERALE, 1], [CARBONE_PEZZO, 1]] },
+  // Mela dorata
+  { risultato: MELA_DORATA, quantita: 1, ingredienti: [[MELA, 1], [LINGOTTO_ORO, 8]] }, // costosa!
+  // Occhio di Ender
+  { risultato: OCCHIO_ENDER, quantita: 1, ingredienti: [[PERLA_ENDER, 1], [POLVERE_SPARO, 1]] },
+  // Polvere d'ossa da osso
+  { risultato: POLVERE_OSSA, quantita: 3, ingredienti: [[OSSO, 1]] },
+  // Zucchero (semplificato)
+  { risultato: ZUCCHERO, quantita: 1, ingredienti: [[ASSI, 1]] },
+  // Pesce cotto
+  { risultato: PESCE_COTTO, quantita: 1, ingredienti: [[PESCE_CRUDO, 1], [CARBONE_PEZZO, 1]] },
+  // TNT
+  { risultato: TNT, quantita: 1, ingredienti: [[POLVERE_SPARO, 5], [SABBIA, 4]] },
+  // Blocco d'oro da lingotti
+  { risultato: ORO, quantita: 1, ingredienti: [[LINGOTTO_ORO, 9]] },
   { risultato: LETTO, quantita: 1, ingredienti: [[FILO, 3], [ASSI, 3]] },
   { risultato: TORCIA, quantita: 4, ingredienti: [[CARBONE_PEZZO, 1], [BASTONE, 1]] },
   { risultato: TAVOLO, quantita: 1, ingredienti: [[ASSI, 4]] },
@@ -1748,6 +1864,246 @@ function disegnaAtlante(): HTMLCanvasElement {
     const effetto = r() < 0.3;
     const baseCol: RGB = (x + y) % 4 < 2 ? [100, 50, 180] : [80, 150, 200];
     px(T.LIBRO_INCANTATO, x, y, effetto ? [200, 180, 255] : varia(baseCol, 0.15));
+  });
+
+  // ========== ATTREZZI ORO ==========
+  // Piccone, pala, ascia d'oro - usa colore oro
+  attrezzo(T.PICCONE_ORO, FORMA_PICCONE, [255, 215, 0], [184, 134, 11]);
+  attrezzo(T.PALA_ORO, FORMA_PALA, [255, 215, 0], [184, 134, 11]);
+  attrezzo(T.ASCIA_ORO, FORMA_ASCIA, [255, 215, 0], [184, 134, 11]);
+
+  // ========== MINERALI E GEMME ==========
+  // Minerale d'oro: pietra con macchie dorate
+  minerale(T.ORO_MINERALE, [255, 215, 0], [184, 134, 11]);
+  
+  // Smeraldo: gemma verde
+  trasparente(T.SMERALDO_GEMMA);
+  perOgniPixel((x, y) => {
+    const d = Math.abs(x - 7.5) + Math.abs(y - 7.5) * 1.15;
+    if (d > 6.2) return;
+    const riflesso = x < 8 && y < 7 && d < 4;
+    px(T.SMERALDO_GEMMA, x, y, d > 5.2 ? [15, 95, 45] : riflesso ? [180, 255, 180] : varia([50, 205, 50], 0.12));
+  });
+  
+  // Minerale di smeraldo: pietra con macchie verdi
+  minerale(T.SMERALDO_MINERALE, [50, 205, 50], [15, 95, 45]);
+  
+  // Lapislazzuli: gemma blu
+  trasparente(T.LAPISLAZZULI_GEMMA);
+  perOgniPixel((x, y) => {
+    const d = Math.abs(x - 7.5) + Math.abs(y - 7.5) * 1.15;
+    if (d > 6.2) return;
+    const riflesso = x < 8 && y < 7 && d < 4;
+    px(T.LAPISLAZZULI_GEMMA, x, y, d > 5.2 ? [15, 50, 120] : riflesso ? [120, 180, 255] : varia([30, 100, 200], 0.12));
+  });
+  
+  // Minerale di lapislazzuli: pietra con macchie blu
+  minerale(T.LAPISLAZZULI_MINERALE, [30, 100, 200], [15, 50, 120]);
+
+  // ========== CIBI SPECIALI ==========
+  // Mela dorata: mela con effetto oro lucente
+  trasparente(T.MELA_DORATA);
+  perOgniPixel((x, y) => {
+    // Gambo
+    if (y <= 3 && x >= 7 && x <= 8) {
+      px(T.MELA_DORATA, x, y, [184, 134, 11]);
+      return;
+    }
+    // Foglia dorata
+    if (y >= 2 && y <= 4 && x >= 9 && x <= 11) {
+      px(T.MELA_DORATA, x, y, varia([180, 215, 0], 0.1));
+      return;
+    }
+    // Corpo mela dorata
+    const d = Math.hypot(x - 7.5, (y - 9) * 1.1);
+    if (d > 5) return;
+    const riflesso = x < 7 && y < 8;
+    const luccichio = r() < 0.15;
+    px(T.MELA_DORATA, x, y, d > 4 ? [184, 134, 11] : riflesso ? [255, 240, 150] : luccichio ? [255, 230, 100] : varia([255, 215, 0], 0.1));
+  });
+  
+  // Pesce crudo: forma di pesce grigio-rosa
+  trasparente(T.PESCE_CRUDO);
+  perOgniPixel((x, y) => {
+    // Corpo pesce orizzontale
+    const corpoPesce = y >= 6 && y <= 10 && x >= 3 && x <= 11;
+    // Coda
+    const coda = y >= 7 && y <= 9 && x >= 11 && x <= 13;
+    // Testa
+    const testa = y >= 7 && y <= 9 && x >= 2 && x <= 4;
+    
+    if (!corpoPesce && !coda && !testa) return;
+    
+    if (testa || coda) {
+      px(T.PESCE_CRUDO, x, y, varia([180, 160, 140], 0.1));
+    } else {
+      const occhio = x === 4 && y === 7;
+      px(T.PESCE_CRUDO, x, y, occhio ? [20, 20, 20] : varia([220, 180, 160], 0.1));
+    }
+  });
+  
+  // Pesce cotto: pesce dorato
+  trasparente(T.PESCE_COTTO);
+  perOgniPixel((x, y) => {
+    const corpoPesce = y >= 6 && y <= 10 && x >= 3 && x <= 11;
+    const coda = y >= 7 && y <= 9 && x >= 11 && x <= 13;
+    const testa = y >= 7 && y <= 9 && x >= 2 && x <= 4;
+    
+    if (!corpoPesce && !coda && !testa) return;
+    
+    px(T.PESCE_COTTO, x, y, varia([220, 160, 100], 0.12));
+  });
+
+  // ========== OGGETTI SPECIALI ==========
+  // Perla di Ender: sfera verde-azzurra brillante
+  trasparente(T.PERLA_ENDER);
+  perOgniPixel((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    if (d > 4.5) return;
+    const riflesso = x < 7 && y < 7;
+    const luccichio = r() < 0.2;
+    px(T.PERLA_ENDER, x, y, d > 3.8 ? [20, 90, 90] : riflesso ? [150, 255, 240] : luccichio ? [120, 240, 220] : varia([60, 180, 160], 0.15));
+  });
+  
+  // Occhio di Ender: perla con pupilla
+  trasparente(T.OCCHIO_ENDER);
+  perOgniPixel((x, y) => {
+    const d = Math.hypot(x - 7.5, y - 7.5);
+    if (d > 4.5) return;
+    // Pupilla centrale
+    const pupilla = d < 2;
+    if (pupilla) {
+      px(T.OCCHIO_ENDER, x, y, [20, 20, 20]);
+      return;
+    }
+    // Iride verde
+    const iride = d < 3.2;
+    if (iride) {
+      px(T.OCCHIO_ENDER, x, y, varia([60, 180, 60], 0.1));
+      return;
+    }
+    // Esterno
+    px(T.OCCHIO_ENDER, x, y, varia([80, 180, 160], 0.12));
+  });
+  
+  // Polvere da sparo: texture grigio scuro granulosa
+  trasparente(T.POLVERE_SPARO);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 4 && y <= 12 && x >= 4 && x <= 11;
+    if (!dentro) return;
+    const granulo = r() < 0.3;
+    px(T.POLVERE_SPARO, x, y, granulo ? [80, 80, 80] : varia([50, 50, 50], 0.2));
+  });
+  
+  // TNT: texture esplosivo con scritta
+  perOgniPixel((x, y) => {
+    // Lato: pattern rosso/bianco
+    const rigaBianca = y % 4 < 2;
+    px(T.TNT_LATO, x, y, rigaBianca ? varia([240, 240, 240], 0.08) : varia([200, 30, 30], 0.1));
+    
+    // Sopra: scritta TNT stilizzata
+    const bordoNero = x < 2 || x > 13 || y < 2 || y > 13;
+    if (bordoNero) {
+      px(T.TNT_SOPRA, x, y, [30, 30, 30]);
+    } else {
+      // Centro bianco con pattern
+      const lettera = (x >= 4 && x <= 5 && y >= 5 && y <= 10) || // T
+                      (x >= 7 && x <= 8 && y >= 7 && y <= 10) || // N
+                      (x >= 10 && x <= 11 && y >= 5 && y <= 10); // T
+      px(T.TNT_SOPRA, x, y, lettera ? [220, 30, 30] : varia([240, 240, 240], 0.05));
+    }
+  });
+
+  // ========== FUNGHI ==========
+  // Fungo rosso: cappello rosso con puntini bianchi
+  trasparente(T.FUNGO_ROSSO);
+  perOgniPixel((x, y) => {
+    // Gambo
+    if (y >= 10 && y <= 14 && x >= 6 && x <= 9) {
+      px(T.FUNGO_ROSSO, x, y, varia([230, 220, 200], 0.08));
+      return;
+    }
+    // Cappello
+    const cappello = y >= 4 && y <= 10 && Math.abs(x - 7.5) <= (10 - y) * 0.8;
+    if (!cappello) return;
+    
+    // Puntini bianchi casuali
+    const puntino = r() < 0.15;
+    px(T.FUNGO_ROSSO, x, y, puntino ? [255, 255, 255] : varia([220, 40, 40], 0.1));
+  });
+  
+  // Fungo marrone: cappello marrone
+  trasparente(T.FUNGO_MARRONE);
+  perOgniPixel((x, y) => {
+    // Gambo
+    if (y >= 10 && y <= 14 && x >= 6 && x <= 9) {
+      px(T.FUNGO_MARRONE, x, y, varia([230, 220, 200], 0.08));
+      return;
+    }
+    // Cappello marrone
+    const cappello = y >= 4 && y <= 10 && Math.abs(x - 7.5) <= (10 - y) * 0.8;
+    if (!cappello) return;
+    
+    px(T.FUNGO_MARRONE, x, y, varia([140, 100, 60], 0.12));
+  });
+
+  // ========== ALTRI OGGETTI ==========
+  // Zucchero: cristalli bianchi
+  trasparente(T.ZUCCHERO);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 6 && y <= 13 && x >= 4 && x <= 11;
+    if (!dentro) return;
+    const cristallo = r() < 0.4;
+    px(T.ZUCCHERO, x, y, cristallo ? [255, 255, 255] : varia([240, 240, 240], 0.05));
+  });
+  
+  // Uovo: ovale bianco
+  trasparente(T.UOVO);
+  perOgniPixel((x, y) => {
+    const d = Math.hypot((x - 7.5) * 1.2, y - 8);
+    if (d > 5) return;
+    const ombra = y > 8;
+    px(T.UOVO, x, y, d > 4.2 ? [200, 195, 185] : ombra ? varia([235, 230, 220], 0.05) : varia([250, 248, 240], 0.03));
+  });
+  
+  // Piuma: piuma bianca
+  trasparente(T.PIUMA);
+  perOgniPixel((x, y) => {
+    // Rachide centrale
+    if (x >= 7 && x <= 8 && y >= 2 && y <= 14) {
+      px(T.PIUMA, x, y, varia([180, 175, 170], 0.08));
+      return;
+    }
+    // Barbe laterali
+    const latSx = x >= 3 && x < 7 && y >= 2 + (7 - x) && y <= 14 - (7 - x);
+    const latDx = x > 8 && x <= 12 && y >= 2 + (x - 8) && y <= 14 - (x - 8);
+    if (latSx || latDx) {
+      px(T.PIUMA, x, y, varia([240, 240, 240], 0.06));
+    }
+  });
+  
+  // Osso: osso bianco
+  trasparente(T.OSSO);
+  perOgniPixel((x, y) => {
+    // Estremità rotonde
+    const sx = y >= 5 && y <= 10 && x >= 2 && x <= 5;
+    const dx = y >= 5 && y <= 10 && x >= 10 && x <= 13;
+    // Parte centrale stretta
+    const centro = y >= 7 && y <= 8 && x >= 5 && x <= 10;
+    
+    if (sx || dx || centro) {
+      const ombra = y > 7;
+      px(T.OSSO, x, y, ombra ? varia([220, 215, 205], 0.05) : varia([245, 240, 230], 0.04));
+    }
+  });
+  
+  // Polvere d'ossa: polvere bianca
+  trasparente(T.POLVERE_OSSA);
+  perOgniPixel((x, y) => {
+    const dentro = y >= 5 && y <= 12 && x >= 4 && x <= 11;
+    if (!dentro) return;
+    const granulo = r() < 0.35;
+    px(T.POLVERE_OSSA, x, y, granulo ? [255, 255, 255] : varia([235, 230, 225], 0.08));
   });
 
   // Lingotto di ferro: un parallelepipedo chiaro con riflesso
