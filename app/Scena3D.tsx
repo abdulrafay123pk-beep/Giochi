@@ -6059,7 +6059,7 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img 
-                      src="/steve_abdulcraft2.png" 
+                      src="/steve_abdulcraft3.png" 
                       alt="Steve AbdulCraft"
                       className="h-full w-auto transition-transform duration-100"
                       style={{ 
