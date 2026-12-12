@@ -6044,8 +6044,14 @@ function Partita({ avvio, onEsci }: { avvio: Avvio; onEsci: () => void }) {
                     <img 
                       src="/steve_abdulcraft.png" 
                       alt="Steve AbdulCraft"
-                      className="w-full h-full object-contain"
-                      style={{ imageRendering: "pixelated" }}
+                      className="h-full"
+                      style={{ 
+                        imageRendering: "pixelated",
+                        objectFit: "cover",
+                        objectPosition: "5% center",
+                        width: "300%",
+                        marginLeft: "-100%"
+                      }}
                       draggable={false}
                     />
                   </div>
